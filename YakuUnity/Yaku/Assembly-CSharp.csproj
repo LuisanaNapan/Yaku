@@ -72,6 +72,7 @@
     <Compile Include="Assets\TutorialInfo\Readme.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Characters\CharacterLocomotionAnimator.cs" />
     <Compile Include="Assets\Viking Village\Boat Attack Water System\GeneradorMina.cs" />
+    <Compile Include="Assets\_Yaku\Scripts\Player\MonsterPatrolChase.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Quests\ChapterObjective.cs" />
     <Compile Include="Assets\_Yaku\Scripts\UI\WindowsPlaythrough.cs" />
     <Compile Include="Assets\Viking Village\Standard Assets\Utility\FOVKick.cs" />
