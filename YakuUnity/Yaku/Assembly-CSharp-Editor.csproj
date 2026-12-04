@@ -57,6 +57,7 @@
     <Compile Include="Assets\_Yaku\Editor\YakuProjectValidation.cs" />
     <Compile Include="Assets\Viking Village\Shaders\Editor\TerrainSurfaceGUI.cs" />
     <Compile Include="Assets\Viking Village\Boat Attack Water System\Editor\WaterSurfaceDataEditor.cs" />
+    <Compile Include="Assets\_Yaku\Editor\YakuVoiceBinder.cs" />
     <Compile Include="Assets\Viking Village\Boat Attack Water System\Editor\WaterSettingsDataEditor.cs" />
     <Compile Include="Assets\Viking Village\Boat Attack Water System\Editor\PlanarSettingsDrawer.cs" />
     <Compile Include="Assets\Viking Village\Boat Attack Water System\Editor\WaterEditor.cs" />

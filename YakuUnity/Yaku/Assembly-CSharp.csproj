@@ -92,6 +92,7 @@
     <Compile Include="Assets\_Yaku\Scripts\Camera\ThirdPersonCamera.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Characters\NpcRig.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Dialogue\DialogueData.cs" />
+    <Compile Include="Assets\_Yaku\Scripts\Inventory\PatrullaVehiculo.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Player\PlayerMovement.cs" />
     <Compile Include="Assets\Viking Village\Boat Attack Water System\Scripts\LocalToWorldJob.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Quests\CommunityDistribution.cs" />
