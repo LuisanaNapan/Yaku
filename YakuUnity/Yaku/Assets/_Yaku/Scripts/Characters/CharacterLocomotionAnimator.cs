@@ -1,4 +1,5 @@
 using UnityEngine;
+using Yaku.Player;
 
 
 
@@ -21,12 +22,14 @@ namespace Yaku.Characters
         private static readonly int VerticalSpeed = Animator.StringToHash("VerticalSpeed");
 
         private static readonly int Grounded = Animator.StringToHash("Grounded");
+        private static readonly int JumpPhase = Animator.StringToHash("JumpPhase");
 
 
 
         private CharacterController controller;
 
         private Animator animator;
+        private PlayerMovement movement;
 
 
 
