@@ -66,20 +66,24 @@
     <Compile Include="Assets\Viking Village\Standard Assets\Characters\FirstPersonCharacter\Scripts\FirstPersonController.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Interaction\InteractionDetector.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Interaction\InteractionSign.cs" />
+    <Compile Include="Assets\Ilumisoft\Health System\Demo\Scripts\DemoDummy.cs" />
     <Compile Include="Assets\Viking Village\Scripts\ControlSwitch.cs" />
     <Compile Include="Assets\Alstra Infinite\FishSwim.cs" />
     <Compile Include="Assets\Viking Village\Scripts\FreeCamera.cs" />
     <Compile Include="Assets\TutorialInfo\Readme.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Characters\CharacterLocomotionAnimator.cs" />
+    <Compile Include="Assets\Ilumisoft\Health System\Scripts\Base\HitboxComponent.cs" />
     <Compile Include="Assets\Viking Village\Boat Attack Water System\GeneradorMina.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Player\MonsterPatrolChase.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Quests\ChapterObjective.cs" />
     <Compile Include="Assets\_Yaku\Scripts\UI\WindowsPlaythrough.cs" />
     <Compile Include="Assets\Viking Village\Standard Assets\Utility\FOVKick.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Inventory\PlayerInventory.cs" />
+    <Compile Include="Assets\Ilumisoft\Health System\Scripts\Hitbox.cs" />
     <Compile Include="Assets\Viking Village\Standard Assets\Utility\CurveControlledBob.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Player\PlayerRig.cs" />
     <Compile Include="Assets\Viking Village\Boat Attack Water System\Scripts\MainCameraAlign.cs" />
+    <Compile Include="Assets\Ilumisoft\Health System\Scripts\Base\HealthComponent.cs" />
     <Compile Include="Assets\Viking Village\Boat Attack Water System\Scripts\Data\WaterSurfaceData.cs" />
     <Compile Include="Assets\Viking Village\Standard Assets\Characters\FirstPersonCharacter\Scripts\HeadBob.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Quests\TutorialQuest.cs" />
@@ -88,6 +92,7 @@
     <Compile Include="Assets\_Yaku\Scripts\Camera\ThirdPersonCamera.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Characters\NpcRig.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Dialogue\DialogueData.cs" />
+    <Compile Include="Assets\_Yaku\Scripts\Inventory\PatrullaVehiculo.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Player\PlayerMovement.cs" />
     <Compile Include="Assets\Viking Village\Boat Attack Water System\Scripts\LocalToWorldJob.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Quests\CommunityDistribution.cs" />
@@ -100,10 +105,12 @@
     <Compile Include="Assets\_Yaku\Scripts\UI\CommunityStatus.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Inventory\ItemData.cs" />
     <Compile Include="Assets\Viking Village\Standard Assets\Utility\CameraRefocus.cs" />
+    <Compile Include="Assets\Ilumisoft\Health System\Scripts\UI\PlayerHealthbar.cs" />
     <Compile Include="Assets\_Yaku\Scripts\UI\GameAudio.cs" />
     <Compile Include="Assets\_Yaku\Scripts\UI\GameMenu.cs" />
     <Compile Include="Assets\Viking Village\Scripts\MouseLock.cs" />
     <Compile Include="Assets\_Yaku\Scripts\Interaction\InteractionAnchor.cs" />
+    <Compile Include="Assets\Ilumisoft\Health System\Scripts\UI\Healthbar.cs" />
     <Compile Include="Assets\Viking Village\Standard Assets\Characters\FirstPersonCharacter\Scripts\RigidbodyFirstPersonController.cs" />
     <Compile Include="Assets\Viking Village\Boat Attack Water System\Scripts\Rendering\WaterSystemFeature.cs" />
     <Compile Include="Assets\Viking Village\Boat Attack Water System\Scripts\Data\WaterResources.cs" />
@@ -113,6 +120,7 @@
     <Compile Include="Assets\Viking Village\Standard Assets\Characters\FirstPersonCharacter\FirstPerson_InputSystem_Actions.cs" />
     <Compile Include="Assets\Viking Village\Scripts\twinkle.cs" />
     <Compile Include="Assets\Viking Village\Boat Attack Water System\Scripts\BuoyantObject.cs" />
+    <Compile Include="Assets\Ilumisoft\Health System\Scripts\Health.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\Viking Village\Boat Attack Water System\Shaders\GerstnerWaves.hlsl" />
