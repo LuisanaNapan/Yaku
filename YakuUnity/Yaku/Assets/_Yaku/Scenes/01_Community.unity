@@ -9470,31 +9470,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 22.6
+      value: 31.93
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.02
+      value: 1.87
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -6.55
+      value: -2.42
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7871332
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.6167831
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -9502,15 +9502,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -76.163
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -5324531855699944674, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5324531855699944674, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5324531855699944674, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5324531855699944674, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: 0.008
+      objectReference: {fileID: 0}
+    - target: {fileID: -5324531855699944674, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: 0.005
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
       propertyPath: m_Name
-      value: antagonista
+      value: Gollem
       objectReference: {fileID: 0}
     - target: {fileID: 8879528566716807029, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9530,15 +9550,46 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 317918911}
+      addedObject: {fileID: 317918914}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 317918913}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 317918915}
   m_SourcePrefab: {fileID: 100100000, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
 --- !u!1 &317918910 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
   m_PrefabInstance: {fileID: 317918909}
   m_PrefabAsset: {fileID: 0}
---- !u!65 &317918911
-BoxCollider:
+--- !u!114 &317918913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317918910}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75bdac5d90ab2e44ab0b4baf4f34f0b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Yaku.Characters.MonsterPatrolChase
+  target: {fileID: 1039057300}
+  animator: {fileID: 317918915}
+  detectRadius: 10
+  loseTargetRadius: 11
+  attackDistance: 2.5
+  patrolRadius: 4
+  patrolSpeed: 0.97
+  waitAtPointTime: 1.2
+  chaseSpeed: 2.2
+  attackDuration: 1.4
+  attackCooldown: 2
+  turnSpeed: 120
+  gravity: 18
+--- !u!143 &317918914
+CharacterController:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -9552,12 +9603,38 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.64, y: 1.67, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Height: 1.7
+  m_Radius: 0.45
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0.75, z: 0}
+--- !u!95 &317918915
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317918910}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 10e2e396fd7e96a478ee96cd39b2f736, type: 3}
+  m_Controller: {fileID: 9100000, guid: 582c50b80a7330844b0fea4e024f6982, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &321099814
 GameObject:
   m_ObjectHideFlags: 0
