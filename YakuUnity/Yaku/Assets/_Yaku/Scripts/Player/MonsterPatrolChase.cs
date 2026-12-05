@@ -1,3 +1,5 @@
+using System.Collections;
+using Ilumisoft.HealthSystem;
 using UnityEngine;
 
 namespace Yaku.Characters
@@ -24,24 +26,31 @@ namespace Yaku.Characters
         [Header("Detection & Distances")]
         [SerializeField, Min(0.5f)] private float detectRadius = 7f;
         [SerializeField, Min(1f)] private float loseTargetRadius = 11f;
-        [SerializeField, Min(0.5f)] private float attackDistance = 2.2f;
+        [SerializeField, Min(0.5f)] private float attackDistance = 3.0f;
 
         [Header("Patrol (Dando vueltas)")]
-        [SerializeField, Min(0.5f)] private float patrolRadius = 4f;
+        [SerializeField, Min(0.5f)] private float patrolRadius = 6f;
         [SerializeField, Min(0f)] private float patrolSpeed = 1.6f;
-        [SerializeField, Min(0f)] private float waitAtPointTime = 1.5f;
+        [SerializeField, Min(0f)] private float waitAtPointTime = 0.8f;
 
         [Header("Chase & Attack")]
         [SerializeField, Min(0f)] private float chaseSpeed = 3.4f;
-        [SerializeField, Min(0.2f)] private float attackDuration = 1.4f;
+        [SerializeField, Min(0f)] private float attackDamage = 20f;
+        [SerializeField, Min(0f)] private float attackJumpForce = 6.5f;
+        [SerializeField, Min(0f)] private float attackLungeSpeed = 3.0f;
+        [SerializeField, Min(0f)] private float damageHitDelay = 0.45f;
+        [SerializeField, Min(0.2f)] private float attackDuration = 1.3f;
         [SerializeField, Min(0.2f)] private float attackCooldown = 2.0f;
-        [SerializeField, Min(0f)] private float turnSpeed = 420f;
+        [SerializeField, Min(0f)] private float turnSpeed = 200f;
         [SerializeField, Min(0.01f)] private float gravity = 18f;
 
         private CharacterController controller;
+        private HealthComponent targetHealth;
+        private Transform armatureRoot;
         private State currentState = State.Patrol;
         private Vector3 spawnOrigin;
         private Vector3 currentPatrolPoint;
+        private Vector3 attackDirection;
         private float waitTimer;
         private float stateTimer;
         private float cooldownTimer;
@@ -61,11 +70,15 @@ namespace Yaku.Characters
                 if (playerObj != null)
                     target = playerObj.transform;
             }
+
+            if (target != null)
+                targetHealth = target.GetComponentInChildren<HealthComponent>();
         }
 
         private void Start()
         {
             PickNewPatrolPoint();
+            armatureRoot = transform.Find("Armature");
         }
 
         private void Update()
@@ -98,6 +111,16 @@ namespace Yaku.Characters
             else if (currentState == State.Attack)
             {
                 FaceTarget(dt);
+                if (target != null)
+                {
+                    Vector3 toTarget = target.position - transform.position;
+                    toTarget.y = 0f;
+                    if (toTarget.magnitude > 1.6f)
+                    {
+                        planarDirection = attackDirection;
+                        moveSpeed = attackLungeSpeed;
+                    }
+                }
             }
 
             if (controller.isGrounded && verticalSpeed < 0f)
@@ -118,13 +141,26 @@ namespace Yaku.Characters
             {
                 Vector3 vel = controller.velocity;
                 float planarSpeed = new Vector2(vel.x, vel.z).magnitude;
-                animator.SetFloat(GroundSpeedHash, planarSpeed, 0.1f, dt);
+                float turnFactor = planarDirection.sqrMagnitude > 0.001f
+                    ? Mathf.Clamp01(Vector3.Angle(transform.forward, planarDirection) / 90f) * 0.55f
+                    : 0f;
+                float animSpeed = Mathf.Max(planarSpeed, turnFactor);
+                animator.SetFloat(GroundSpeedHash, animSpeed, 0.1f, dt);
+            }
+        }
+
+        private void LateUpdate()
+        {
+            if (armatureRoot != null)
+            {
+                Vector3 localPos = armatureRoot.localPosition;
+                armatureRoot.localPosition = new Vector3(0f, localPos.y, 0f);
             }
         }
 
         private void UpdateState(float dt)
         {
-            if (target == null)
+            if (target == null || (targetHealth != null && !targetHealth.IsAlive))
             {
                 currentState = State.Patrol;
                 return;
@@ -153,7 +189,7 @@ namespace Yaku.Characters
                     currentState = State.Patrol;
                     PickNewPatrolPoint();
                 }
-                else if (distance <= attackDistance && cooldownTimer <= 0f)
+                else if (distance <= attackDistance && cooldownTimer <= 0f && (targetHealth == null || targetHealth.IsAlive))
                 {
                     StartAttack();
                 }
@@ -166,8 +202,39 @@ namespace Yaku.Characters
             stateTimer = attackDuration;
             cooldownTimer = attackCooldown;
 
+            if (target != null)
+            {
+                Vector3 toTarget = target.position - transform.position;
+                toTarget.y = 0f;
+                attackDirection = toTarget.sqrMagnitude > 0.001f ? toTarget.normalized : transform.forward;
+            }
+
+            verticalSpeed = attackJumpForce;
+
             if (animator != null)
                 animator.SetTrigger(AttackTriggerHash);
+
+            StartCoroutine(ApplyAttackDamageAfterDelay());
+        }
+
+        private IEnumerator ApplyAttackDamageAfterDelay()
+        {
+            if (damageHitDelay > 0f)
+                yield return new WaitForSeconds(damageHitDelay);
+
+            if (target == null) yield break;
+
+            if (targetHealth == null)
+                targetHealth = target.GetComponentInChildren<HealthComponent>();
+
+            if (targetHealth == null || !targetHealth.IsAlive) yield break;
+
+            Vector3 toTarget = target.position - transform.position;
+            toTarget.y = 0f;
+            if (toTarget.magnitude <= attackDistance + 0.8f)
+            {
+                targetHealth.ApplyDamage(attackDamage);
+            }
         }
 
         private Vector3 GetChaseDirection()

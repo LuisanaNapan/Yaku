@@ -13,12 +13,14 @@ namespace Yaku.UI
         [SerializeField] private AudioClip menuMusic;
         [Tooltip("Asigna aquí: CommunityRiver")]
         [SerializeField] private AudioClip communityMusic;
+        [Range(0f, 1f)]
+        [SerializeField] private float communityMusicMultiplier = 0.22f;
 
         [Header("Ambiente de Selva (Fondo continuo al jugar)")]
         [Tooltip("Asigna aquí: amazon-florest o nature")]
         [SerializeField] private AudioClip jungleAmbience;
         [Range(0f, 1f)]
-        [SerializeField] private float jungleAmbienceMultiplier = 0.55f;
+        [SerializeField] private float jungleAmbienceMultiplier = 0.18f;
 
         [Header("Efectos de Juego y UI")]
         [SerializeField] private AudioClip interact;
