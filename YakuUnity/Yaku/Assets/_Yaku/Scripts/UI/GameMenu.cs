@@ -10,7 +10,7 @@ namespace Yaku.UI
     [RequireComponent(typeof(CommunityHud))]
     public sealed class GameMenu : MonoBehaviour
     {
-        private enum ScreenState { Title, Playing, Paused, Settings, Return, Exit }
+        private enum ScreenState { Title, Playing, Paused, Settings, Return, Exit, GameOver }
 
         private static readonly Color Ink = new Color(0.043f, 0.13f, 0.105f, 0.98f);
         private static readonly Color Sand = new Color(0.98f, 0.93f, 0.78f);
@@ -38,7 +38,17 @@ namespace Yaku.UI
             hud = GetComponent<CommunityHud>();
             audioController = GetComponent<GameAudio>();
             CreateMenu();
-            Show(ScreenState.Title);
+
+            // Si venimos de pulsar "Jugar otra vez", arrancamos directo sin volver al título
+            if (PlayerPrefs.GetInt("Yaku.SkipTitleOnce", 0) == 1)
+            {
+                PlayerPrefs.DeleteKey("Yaku.SkipTitleOnce");
+                StartGame();
+            }
+            else
+            {
+                Show(ScreenState.Title);
+            }
         }
 
         private void Awake() => back = new InputAction("Pause", binding: "<Keyboard>/escape");
@@ -47,7 +57,7 @@ namespace Yaku.UI
 
         private void Update()
         {
-            if (loading || !back.WasPressedThisFrame()) return;
+            if (loading || state == ScreenState.GameOver || !back.WasPressedThisFrame()) return;
             switch (state)
             {
                 case ScreenState.Playing:
@@ -63,6 +73,13 @@ namespace Yaku.UI
                     Show(previous);
                     break;
             }
+        }
+
+        public void ShowGameOver()
+        {
+            if (state == ScreenState.GameOver) return;
+            audioController?.Queue(GameAudio.Cue.Error);
+            Show(ScreenState.GameOver);
         }
 
         private void CreateMenu()
@@ -164,6 +181,13 @@ namespace Yaku.UI
                     Option(2, "Volver al inicio", () => OpenFrom(ScreenState.Return));
                     Option(3, "Salir", () => OpenFrom(ScreenState.Exit));
                     break;
+                case ScreenState.GameOver:
+                    heading.text = "Has caído";
+                    detail.text = "Yaku se ha quedado sin energía.";
+                    Option(0, "Jugar otra vez", RestartGame);
+                    Option(1, "Volver al inicio", ReturnToTitle);
+                    Option(2, "Salir", () => OpenFrom(ScreenState.Exit));
+                    break;
                 case ScreenState.Settings:
                     heading.text = "Configuración";
                     detail.text = showVolume
@@ -250,6 +274,12 @@ namespace Yaku.UI
             bool full = !Screen.fullScreen;
             Screen.fullScreen = full;
             buttons[0].GetComponentInChildren<Text>().text = full ? "Usar modo ventana" : "Usar pantalla completa";
+        }
+
+        private void RestartGame()
+        {
+            PlayerPrefs.SetInt("Yaku.SkipTitleOnce", 1);
+            ReturnToTitle();
         }
 
         private void ReturnToTitle()

@@ -1,3 +1,4 @@
+using Ilumisoft.HealthSystem;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,6 +7,10 @@ namespace Yaku.UI
     [RequireComponent(typeof(CommunityHud))]
     public sealed class CommunityStatus : MonoBehaviour
     {
+        [Header("Conexión de Salud")]
+        [SerializeField] private HealthComponent playerHealth;
+
+        [Header("Valores y Alerta de Río")]
         [SerializeField, Range(0, 100)] private int health = 100;
         [SerializeField, Range(0, 100)] private int hydration = 100;
         [SerializeField] private Transform riverMarker;
@@ -14,6 +19,7 @@ namespace Yaku.UI
         private readonly Image[] bars = new Image[2];
         private readonly Text[] values = new Text[2];
         private Text alert;
+        private GameMenu gameMenu;
         private int displayedHealth = -1;
         private int displayedHydration = -1;
         private bool wasNearRiver;
@@ -29,6 +35,31 @@ namespace Yaku.UI
             }
         }
 
+        private void Awake()
+        {
+            gameMenu = GetComponent<GameMenu>();
+            if (playerHealth == null)
+                playerHealth = GetComponentInChildren<HealthComponent>();
+        }
+
+        private void OnEnable()
+        {
+            if (playerHealth != null)
+            {
+                playerHealth.OnHealthChanged += HandleHealthChanged;
+                playerHealth.OnHealthEmpty += HandleHealthEmpty;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (playerHealth != null)
+            {
+                playerHealth.OnHealthChanged -= HandleHealthChanged;
+                playerHealth.OnHealthEmpty -= HandleHealthEmpty;
+            }
+        }
+
         private void Start()
         {
             var title = GetComponent<CommunityHud>().CreatePanel("Community Status", new Vector2(0, 1),
@@ -40,6 +71,24 @@ namespace Yaku.UI
             alert = Label(parent, "Alerta", new Vector2(0, -23), new Vector2(312, 21));
             alert.alignment = TextAnchor.MiddleLeft;
             RenderAlert(NearRiver);
+
+            if (playerHealth != null && playerHealth.MaxHealth > 0f)
+                health = Mathf.RoundToInt((playerHealth.CurrentHealth / playerHealth.MaxHealth) * 100f);
+        }
+
+        private void HandleHealthChanged(float current)
+        {
+            if (playerHealth == null || playerHealth.MaxHealth <= 0f) return;
+            health = Mathf.Clamp(Mathf.RoundToInt((current / playerHealth.MaxHealth) * 100f), 0, 100);
+        }
+
+        private void HandleHealthEmpty()
+        {
+            health = 0;
+            displayedHealth = -1;
+            SetGauge(0, 0);
+            if (gameMenu != null)
+                gameMenu.ShowGameOver();
         }
 
         private void LateUpdate()
@@ -48,6 +97,9 @@ namespace Yaku.UI
             {
                 displayedHealth = health;
                 SetGauge(0, health);
+                bars[0].color = health <= 30
+                    ? new Color(0.90f, 0.32f, 0.28f)
+                    : new Color(0.55f, 0.80f, 0.38f);
             }
             if (displayedHydration != hydration)
             {
