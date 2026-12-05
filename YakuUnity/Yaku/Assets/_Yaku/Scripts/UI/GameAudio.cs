@@ -124,7 +124,7 @@ namespace Yaku.UI
             float gameplayFade = Mathf.Sqrt(blend);
 
             menuTrack.volume = music * Mathf.Sqrt(1f - blend);
-            communityTrack.volume = music * gameplayFade;
+            communityTrack.volume = music * gameplayFade * communityMusicMultiplier;
             jungleTrack.volume = music * gameplayFade * jungleAmbienceMultiplier;
             effects.volume = master * GetVolume(Channel.Effects);
         }
